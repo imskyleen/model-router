@@ -40,11 +40,12 @@ thinking. Hand it off.**
 | Summarize a big log, locate things across a codebase | **`scout`**, on Haiku |
 | A search that feeds a decision ("what breaks if I change this?") | **`Explore`**, on Sonnet |
 | Apply an already-decided change to many files | **`bulk-editor`**, on Sonnet |
+| Mechanical steps of a multi-agent workflow | **`scout`** or Sonnet, chosen per step |
 | Planning, debugging, design, subtle code, every decision | **The main model** (Opus) |
 
 Helpers return short, size-capped summaries, and the main model checks what its decision rests
-on before answering: it re-checks "nothing found" results, compares impact lists with a Grep
-count file by file, and reviews the diff after bulk edits.
+on before answering: it re-checks "nothing found" results, compares impact lists with a
+whole-word count file by file, and reviews the diff after bulk edits.
 
 ## Why it saves quota
 
@@ -52,7 +53,7 @@ count file by file, and reviews the diff after bulk edits.
    the session and adds weight to every later turn. When `scout` reads a 20,000-token log and
    returns 10 lines, only those 10 lines reach Opus.
 2. **`Explore` stops running on Opus.** Claude Code's built-in `Explore` agent, which Claude
-   launches on its own for searches, runs on your main model. This setup overrides it to run on
+   launches on its own for searches, runs on your main model (Opus at most on a Claude plan). This setup overrides it to run on
    Sonnet.
 3. **Quality is kept.** Decisions and hard code stay with Opus, and helpers are only used where
    a mistake would be easy to spot.
