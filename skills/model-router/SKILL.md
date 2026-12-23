@@ -71,16 +71,18 @@ version, and whether the CLAUDE.md block exists and matches `rules.md`. Change n
   model. It runs the command itself, writes the output to a temp file, and filters it with a
   script (through the context-mode plugin when it is installed). A heterogeneous log is
   summarized by `scout`.
-- **Search**: one or two Grep calls stay with the main model. Locating things across a codebase
+- **Search**: one or two searches stay with the main model. Locating things across a codebase
   goes to `scout`. A search whose answer feeds a decision (dependencies, impact of a change) goes
   to `Explore` on Sonnet. Other agent types (`general-purpose`, `Plan`) run on the main model, so
-  they are never used for searching.
+  they are not used for searching, or get an explicit `model: "sonnet"`.
+- **Workflows**: an `agent()` call without `model` runs on the main model. Mechanical steps get
+  `scout` or Sonnet; judging and design keep the main model.
 - **Repetitive edits** that are already decided go to `bulk-editor`, with the exact list of
   changes and the build/test command.
 - **Thinking** (planning, debugging, design, subtle code, every decision, reading the source
   code it must understand) stays with the main model.
 - **Checks**: the main model verifies what its decision rests on: decisive "nothing found"
-  results, impact lists against a whole-word Grep count per file, and after `bulk-editor` the
+  results, impact lists against a whole-word count per file (Grep tool or `git grep`), and after `bulk-editor` the
   old-pattern count, `git diff --stat`, `git status`, and a sample diff for non-trivial edits.
 - **Silent**: answers are written exactly as without the setup; the routing is mentioned only if
   the user asks.
